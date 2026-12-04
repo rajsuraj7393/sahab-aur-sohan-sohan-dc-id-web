@@ -1,0 +1,42 @@
+name: RAJ VS AYAN 04 DEC 26
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "*/10 * * * *"
+
+concurrency:
+  group: raj-mishra-bot
+  cancel-in-progress: false
+
+jobs:
+  bot-runner:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350  # ~6 hours
+
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install Dependencies
+        run: npm install
+
+      - name: Start Bot Loop
+        run: |
+          echo "=== RAJ MISHRA NODE BOT STARTED ==="
+
+          while true
+          do
+            echo "Starting bot..."
+
+            # Safety: Timeout 330m, network or API stuck protection
+            timeout 330m node index.js || echo "Bot crashed/stuck. Restarting..."
+
+            echo "Restarting in 5 seconds..."
+            sleep 5
+          done
