@@ -1,0 +1,17 @@
+{
+  "name": "raj-mishra-bot",
+  "version": "1.0.0",
+  "description": "Raj Mishra Multi-Token Messenger Bot Server",
+  "main": "index.js",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "meta-messenger.js": "^1.0.0",
+    "ws": "^8.18.0"
+  }
+}
